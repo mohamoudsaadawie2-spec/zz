@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office & Access Exam Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #111827;
+            --border-glow: #1f2937;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --success-glow: #10b981;
+            --danger-glow: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 3rem 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        header {
+            border-bottom: 2px dashed var(--border-glow);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 40%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .part-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-left: 5px solid var(--accent-purple);
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .note-box {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            color: #e9d5ff;
+            line-height: 1.6;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 1.75rem;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-term {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-term::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+        }
+
+        .card-definition {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .section-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            color: #ffffff;
+            border-bottom: 1px solid var(--border-glow);
+            padding-bottom: 0.75rem;
+        }
+
+        .badge {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .sub-heading {
+            font-weight: 600;
+            margin: 1rem 0 0.5rem 0;
+            color: #f3f4f6;
+        }
+
+        .sub-heading.adv { color: var(--success-glow); }
+        .sub-heading.disadv { color: var(--danger-glow); }
+
+        ul, ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        /* Q&A Styles */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quiz-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .options-list {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 576px) {
+            .options-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-item {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-glow);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .answer-box {
+            background-color: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: #a7f3d0;
+            font-weight: 500;
+        }
+
+        .answer-box.complete {
+            background-color: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #bfdbfe;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header>
+            <h1>Office & Access Study Hub</h1>
+            <p style="color: var(--text-muted);">Structured Study Guide & Exam Reference</p>
+        </header>
+
+        <div class="part-title">Part 1: Official Definitions (المصطلحات والتعريفات)</div>
+        
+        <div class="note-box">
+            💡 <strong>Note:</strong> Ensure you write these exactly as shown below for the "Definitions" section of your exam, aiming for a length of 3 to 4 lines.
+        </div>
+
+        <div class="grid-layout">
+            <div class="card">
+                <div class="card-term">Database (DB)</div>
+                <div class="card-definition">It is an organized collection of related data stored in a computer system in a structured manner so it can be easily accessed, managed, and retrieved as needed.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Database Management System (DBMS)</div>
+                <div class="card-definition">It is a software tool used to create, maintain, and access databases. It allows users to store, modify, manipulate, and retrieve data efficiently and securely while ensuring data integrity.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Table</div>
+                <div class="card-definition">The fundamental building block of a database that stores data in a row and column format. Each column in a table must have a unique name, and usually, tables are related to each other.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Field (Column)</div>
+                <div class="card-definition">A single category of data to be stored in a database table. It represents a specific attribute or characteristic of an entity, such as a name, student ID, or phone number.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Record (Row / Tuple)</div>
+                <div class="card-definition">A collection of related fields in a database table. It represents all the complete information and specific data entries for a single entity or item, like all the fields for one specific student.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Primary Key</div>
+                <div class="card-definition">A specific field that uniquely identifies each record or row in a database table. It must contain unique data, cannot change, and there can only be one primary key per table.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Foreign Key</div>
+                <div class="card-definition">A field in a database table that links data to the primary key of another table. It is used to establish and enforce relationships between different tables within a relational database.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Query</div>
+                <div class="card-definition">A database tool used to look up, view, add, delete, or change data by selecting, sorting, and filtering data based on specific search criteria or conditions.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Form</div>
+                <div class="card-definition">A database object that provides a user-friendly interface for an application. It displays live data from tables and is primarily used to ease the processes of data entry, viewing, or editing.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-term">Report</div>
+                <div class="card-definition">A database object primarily used for formatting, calculating, summarizing, and presenting selected data in a professional, printable format.</div>
+            </div>
+        </div>
+
+        <div class="part-title">Part 2: Key Points & Advantages/Disadvantages</div>
+
+        <div class="section-box">
+            <h3>1. Advantages & Disadvantages of DBMS <span class="badge">مهم جداً</span></h3>
+            <div class="sub-heading adv">Advantages:</div>
+            <ul>
+                <li>Faster response time.</li>
+                <li>Lower storage requirements.</li>
+                <li>Easier to secure data.</li>
+                <li>Increased data accuracy. racy.</li>
+            </ul>
+            <div class="sub-heading disadv">Disadvantages:</div>
+            <ul>
+                <li>Increased vulnerability (because data is in one place, so backup is essential).</li>
+            </ul>
+        </div>
+
+        <div class="section-box">
+            <h3>2. How to Create a Table in Design View (الخطوات)</h3>
+            <ol>
+                <li>Click on the Create Tab.</li>
+                <li>Click on the Table Design icon.</li>
+                <li>Enter the Field Name, select the Data Type, and add an optional Description.</li>
+            </ol>
+        </div>
+
+        <div class="section-box">
+            <h3>3. How to Create a Query in Design View (خطوات سلايد 18)</h3>
+            <ol>
+                <li>Click on the Create Tab and select Query Design.</li>
+                <li>Select the source table from the list.</li>
+                <li>Select the basic query fields and set the Sort order or Criteria.</li>
+                <li>Click on the Run (!) button to execute the query and view results.</li>
+            </ol>
+        </div>
+
+        <div class="section-box">
+            <h3>4. Common Data Types in Access</h3>
+            <ul>
+                <li><strong>Short Text:</strong> Alphanumeric data up to 255 characters (Used for text and numbers that do not need calculations, like Mobile numbers).</li>
+                <li><strong>Number:</strong> Numeric data used for storing mathematical calculations.</li>
+                <li><strong>AutoNumber:</strong> Automatically assigns a unique number for each new record; usually used as the Primary Key.</li>
+                <li><strong>Yes/No:</strong> Logical values storing only Yes or No, True or False.</li>
+                <li><strong>Currency:</strong> Stores currency values and numbers with decimal places.</li>
+            </ul>
+        </div>
+
+        <div class="part-title">Part 3: Practice Exam Questions (أسئلة وأجوبة متوقعة)</div>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-style: italic;">MCQ & True or False (إجابتها في الجدول العلوي بالورقة)</p>
+
+        <div class="quiz-container">
+            <div class="quiz-card">
+                <div class="question-text">Q1. Which object is used to view, change, or filter data based on specific criteria?</div>
+                <div class="options-list">
+                    <div class="option-item">A) Form</div>
+                    <div class="option-item">B) Report</div>
+                    <div class="option-item">C) Query</div>
+                    <div class="option-item">D) Module</div>
+                </div>
+                <div class="answer-box">Answer: C) Query</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q2. Which data type is best suited for storing phone numbers?</div>
+                <div class="options-list">
+                    <div class="option-item">A) Short Text (With no calculations)</div>
+                    <div class="option-item">B) Number</div>
+                    <div class="option-item">C) AutoNumber</div>
+                    <div class="option-item">D) Currency</div>
+                </div>
+                <div class="answer-box">Answer: A) Short Text</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q3. All formulas and functions in Microsoft Excel must start with which symbol?</div>
+                <div class="options-list">
+                    <div class="option-item">A) +</div>
+                    <div class="option-item">B) =</div>
+                    <div class="option-item">C) #</div>
+                    <div class="option-item">D) *</div>
+                </div>
+                <div class="answer-box">Answer: B) =</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q4. (True or False) A database table can contain multiple primary keys.</div>
+                <div class="answer-box">Answer: False (There is only one primary key per table).</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q5. (True or False) In PowerPoint, Animation is used to apply motion effects to text or objects inside a slide.</div>
+                <div class="answer-box">Answer: True.</div>
+            </div>
+
+            <div class="part-title" style="font-size: 1.3rem; margin-top: 1.5rem;">Complete (إجابتها في الجدول الجانبي بالورقة)</div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q1. The rows in a Microsoft Access table are officially called ________.</div>
+                <div class="answer-box complete">Answer: Records (or Rows).</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q2. The Excel function used to add cells together based on a specific condition or criteria is ________.</div>
+                <div class="answer-box complete">Answer: SUMIF.</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q3. To create a new document in Microsoft Word, you go to the File menu and select ________.</div>
+                <div class="answer-box complete">Answer: New.</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="question-text">Q4. A ________ key links data from one table to the primary key of another table.</div>
+                <div class="answer-box complete">Answer: Foreign.</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
